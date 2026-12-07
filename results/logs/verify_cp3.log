@@ -1,0 +1,15 @@
+PASS  1 · submission/mask_audit.md có phần được tính loss                        
+PASS  1 · mask audit có nhận xét của bạn (≥ 2 câu) và đã xoá dòng auto           
+INFO  đường đi: LogiX                                                            
+PASS  3 · results/compare.json (base best prompt vs adapted)                     
+PASS  3 · base và adapted chấm trên CÙNG task IDs                                
+PASS  3 · base có ít nhất 2 prompt mode (zero + few) để chọn baseline mạnh nhất  
+PASS  3 · có regression check trên thứ không được train                          
+PASS  3 · mỗi run có nhãn live/recorded                                          
+INFO  3 · pass^k: base 0.2667 → adapted 0.95 (không chấm theo ai thắng)          
+FAIL  4 · results/export.json: file GGUF đã export được chạy lại trên dev        chạy: python steps/4_export.py --adapter <adapter>
+PASS  REPORT.md đã điền (không còn ô [điền …])                                   
+PASS  REPORT.md dùng đúng số pass^k trong results/compare.json                   
+INFO  adapter trong repo: ['adapters\\n21-lora', 'adapters\\n21-lora-smoke']     
+
+1 FAIL

@@ -1,0 +1,56 @@
+
+[1m== train ('tool',) · r=16 α=32 lr=0.0002 epochs=1.0 → adapters/n21-lora-smoke ==[0m
+Traceback (most recent call last):
+  File "D:\VinAI\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\steps\2_train.py", line 41, in <module>
+    meta = train(cfg)
+  File "D:\VinAI\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\labkit\train.py", line 113, in train
+    from peft import LoraConfig, get_peft_model
+  File "D:\VinAI\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\.venv\Lib\site-packages\peft\__init__.py", line 17, in <module>
+    from .auto import (
+    ...<8 lines>...
+    )
+  File "D:\VinAI\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\.venv\Lib\site-packages\peft\auto.py", line 31, in <module>
+    from .config import PeftConfig
+  File "D:\VinAI\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\.venv\Lib\site-packages\peft\config.py", line 30, in <module>
+    from .utils import CONFIG_NAME, PeftType, TaskType
+  File "D:\VinAI\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\.venv\Lib\site-packages\peft\utils\__init__.py", line 15, in <module>
+    from .constants import ALLOWED_COMPUTE_DTYPES, UPCAST_DTYPES
+  File "D:\VinAI\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\.venv\Lib\site-packages\peft\utils\constants.py", line 16, in <module>
+    from transformers import BloomPreTrainedModel
+  File "D:\VinAI\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\.venv\Lib\site-packages\transformers\utils\import_utils.py", line 2722, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "D:\VinAI\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\.venv\Lib\site-packages\transformers\utils\import_utils.py", line 2953, in _get_module
+    raise e
+  File "D:\VinAI\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\.venv\Lib\site-packages\transformers\utils\import_utils.py", line 2951, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\VinAI\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\.venv\Lib\site-packages\transformers\models\bloom\modeling_bloom.py", line 26, in <module>
+    from ...modeling_layers import GradientCheckpointingLayer
+  File "D:\VinAI\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\.venv\Lib\site-packages\transformers\modeling_layers.py", line 37, in <module>
+    from .modeling_utils import LoadStateDictConfig, PreTrainedModel, _get_resolved_checkpoint_files
+  File "D:\VinAI\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\.venv\Lib\site-packages\transformers\modeling_utils.py", line 66, in <module>
+    from .integrations import PeftAdapterMixin, deepspeed_config, hub_kernels, is_deepspeed_zero3_enabled, is_fsdp_enabled
+  File "D:\VinAI\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\.venv\Lib\site-packages\transformers\utils\import_utils.py", line 2814, in __getattr__
+    value = self._get_module(name)
+  File "D:\VinAI\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\.venv\Lib\site-packages\transformers\utils\import_utils.py", line 2953, in _get_module
+    raise e
+  File "D:\VinAI\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\.venv\Lib\site-packages\transformers\utils\import_utils.py", line 2951, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\VinAI\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\.venv\Lib\site-packages\transformers\integrations\hub_kernels.py", line 110, in <module>
+    from kernels import (
+    ...<11 lines>...
+    )
+  File "D:\VinAI\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\.venv\Lib\site-packages\kernels\__init__.py", line 7, in <module>
+    from kernels._internals.deps import get_kernel_dep
+  File "D:\VinAI\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\.venv\Lib\site-packages\kernels\_internals\deps.py", line 8, in <module>
+    from kernels._internals.hf_hub import RepoInfo
+  File "D:\VinAI\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\.venv\Lib\site-packages\kernels\_internals\hf_hub.py", line 12, in <module>
+    from kernels._rust import Oid
+ImportError: DLL load failed while importing _rust: An Application Control policy has blocked this file.

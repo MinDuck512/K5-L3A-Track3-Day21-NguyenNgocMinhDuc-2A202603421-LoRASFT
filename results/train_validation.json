@@ -1,0 +1,15 @@
+{
+  "adapter": "adapters/n21-lora",
+  "metadata": "results/train.json",
+  "valid": true,
+  "rows": 1040,
+  "optimizer_steps": 130,
+  "training_loss": 0.06402892006220869,
+  "all_losses_finite": true,
+  "all_tensors_finite": true,
+  "tensors": 392,
+  "trainable_params": 10092544,
+  "nonzero_lora_b_matrices": 196,
+  "no_dev_tasks_in_training": true,
+  "adapter_sha256": "f9f9c413888cda9abaa2a61e65d0abbd7c13324b30411a939b8cd272fc3189fb"
+}

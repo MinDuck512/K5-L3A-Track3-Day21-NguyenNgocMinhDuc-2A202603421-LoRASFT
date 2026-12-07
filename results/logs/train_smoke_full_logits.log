@@ -1,0 +1,24 @@
+
+[1m== train ('tool',) · r=16 α=32 lr=0.0002 epochs=1.0 → adapters/n21-lora-smoke ==[0m
+device: NVIDIA GeForce RTX 4050 Laptop GPU: Ampere+ → bf16
+dataset: {"read": 1058, "after_verdict_filter": 782, "after_dedupe": 727, "rows": 32, "tokens": 34252, "supervised_tokens": 977, "supervised_share": 0.0285}
+D:\VinAI\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\.venv\Lib\site-packages\transformers\modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+trainable params: 10,092,544 / 606,142,464 (1.67%)
+
+  0%|          | 0/4 [00:00<?, ?it/s]
+ 25%|██▌       | 1/4 [00:23<01:10, 23.51s/it]
+ 50%|█████     | 2/4 [01:18<01:23, 41.94s/it]
+ 75%|███████▌  | 3/4 [03:09<01:13, 73.66s/it]
+100%|██████████| 4/4 [04:14<00:00, 70.12s/it]
+                                             
+
+{'train_runtime': '254.7', 'train_samples_per_second': '0.126', 'train_steps_per_second': '0.016', 'train_loss': '0.732', 'epoch': '1'}
+100%|██████████| 4/4 [04:14<00:00, 70.12s/it]
+100%|██████████| 4/4 [04:14<00:00, 63.68s/it]
+D:\VinAI\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\.venv\Lib\site-packages\peft\utils\save_and_load.py:364: UserWarning: Could not find a config file in Qwen/Qwen3-0.6B - will assume that the vocabulary was not modified.
+  warnings.warn(
+saved adapter → D:\VinAI\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\adapters\n21-lora-smoke  (4.2 min)
+
+rows 32 · supervised 2.9% of tokens · 10,092,544 trainable params · 4.2 min
+Loss giảm chưa nói lên điều gì. Bước 3 mới trả lời: model có làm đúng task trên dev không?

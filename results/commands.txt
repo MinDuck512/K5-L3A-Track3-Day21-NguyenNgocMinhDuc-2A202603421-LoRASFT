@@ -1,0 +1,18 @@
+.venv/Scripts/python.exe steps/1_mask_audit.py --mode everything
+.venv/Scripts/python.exe steps/1_mask_audit.py
+.venv/Scripts/python.exe -m pytest -q tests -p no:cacheprovider
+.venv/Scripts/python.exe tools/record_environment.py
+.venv/Scripts/python.exe steps/2_train.py --smoke --batch 1
+.venv/Scripts/python.exe tools/prepare_windows_runtime.py
+.venv/Scripts/python.exe tools/record_environment.py
+.venv/Scripts/python.exe steps/2_train.py --smoke --batch 1
+.venv/Scripts/python.exe steps/2_train.py --batch 1
+.venv/Scripts/python.exe tools/prepare_windows_runtime.py
+.venv/Scripts/python.exe tools/record_environment.py
+.venv/Scripts/python.exe steps/2_train.py --smoke --batch 1
+.venv/Scripts/python.exe steps/2_train.py --batch 1
+.venv/Scripts/python.exe tools/prepare_windows_runtime.py
+.venv/Scripts/python.exe steps/3_compare.py --adapter adapters/n21-lora --batch 4
+.venv/Scripts/python.exe tools/prepare_windows_runtime.py
+.venv/Scripts/python.exe tools/prepare_windows_runtime.py
+.venv/Scripts/python.exe steps/4_export.py --adapter adapters/n21-lora --limit 30

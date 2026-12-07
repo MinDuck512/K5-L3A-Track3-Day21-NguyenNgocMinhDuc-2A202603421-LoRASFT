@@ -1,0 +1,32 @@
+{
+  "status": "requires_authorized_windows_runtime",
+  "windows_error": 4551,
+  "code_integrity_events": [
+    3077,
+    3033
+  ],
+  "policy_id": "0283ac0f-fff1-49ae-ada1-8a933130cad6",
+  "verified_and_reputable_policy_state": 1,
+  "binary_signature_status": "NotSigned",
+  "security_policy_changed": false,
+  "files_for_administrator_review": {
+    "llama-quantize.exe": {
+      "path": "D:\\VinAI\\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\\.llama-bin\\llama-quantize.exe",
+      "sha256": "3916d3dea6b7fa712a60ffc895256d2929e18dee240ca4faceb210163cee3277"
+    },
+    "llama-server.exe": {
+      "path": "D:\\VinAI\\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\\.llama-bin\\llama-server.exe",
+      "sha256": "7398415776427543d9c123a8473f20890f310d72cf6cc7500cf54266c6558ff6"
+    },
+    "llama-quantize-impl.dll": {
+      "path": "D:\\VinAI\\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\\.llama-bin\\llama-quantize-impl.dll",
+      "sha256": "5a3fc2378c50668ccc7beddd22bb7f69a289a94aade9e51721059178b842beb8"
+    },
+    "llama-server-impl.dll": {
+      "path": "D:\\VinAI\\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\\.llama-bin\\llama-server-impl.dll",
+      "sha256": "fd7c81480923c46db32404818229bf215fb0d98f3e074f9fa7c767d49d896cb4"
+    }
+  },
+  "official_release": "https://github.com/ggml-org/llama.cpp/releases/tag/b12977",
+  "note": "CITool policy enumeration was denied; exact policy display name could not be read. No allowlisting or security settings were changed."
+}

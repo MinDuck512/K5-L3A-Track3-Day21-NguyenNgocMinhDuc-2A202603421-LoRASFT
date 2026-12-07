@@ -1,0 +1,11 @@
+{
+  "reference": "results/train_smoke_full_logits.json",
+  "optimized": "results/train_smoke.json",
+  "rows": 32,
+  "reference_wall_s": 255.0,
+  "optimized_wall_s": 30.5,
+  "runtime_ratio": 8.361,
+  "same_data_statistics": true,
+  "loss_gradient_tests": "results/logs/tests_cp2.log",
+  "note": "Runtime comparison only; the two independently initialized smoke adapters are not a quality comparison."
+}

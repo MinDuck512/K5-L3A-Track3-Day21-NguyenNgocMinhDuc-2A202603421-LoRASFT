@@ -1,0 +1,70 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+
+[1m== A-0002 · decision 3/4 · mask mode = everything ==[0m
+user: Lo lx-0260 bi tre, doi sang xe khac phu hop giup toi.
+
+[42;30m<|im_start|>system
+Bạn là Trợ lý Vận hành của LogiX-VN (công ty hư cấu). Bạn làm việc bằng cách gọi tool.
+
+Quy tắc vận hành LogiX-VN:
+1. Luôn gọi get_shipment trước khi đổi xe hoặc đổi trạng thái một lô.
+2. Hàng lạnh (cold_chain = 1) chỉ đi xe reefer. Hàng thường ≤ 1200 kg đi van, nặng hơn đi truck.
+3. Xe mới phải cùng hub với lô (origin_hub) và có capacity_kg ≥ weight_kg của lô.
+4. Không huỷ lô đã delivered hoặc cancelled: trả lời người dùng là không làm được.
+5. Mỗi bước gọi đúng một tool. Xong việc thì trả lời ngắn gọn bằng tiếng Việt, không gọi thêm tool.
+
+# Tools
+
+You may call one or more functions to assist with the user query.
+
+You are provided with function signatures within <tools></tools> XML tags:
+<tools>
+{"type": "function", "function": {"name": "get_shipment", "description": "Xem thông tin một lô hàng theo mã (LX-xxxx).", "parameters": {"type": "object", "properties": {"shipment_id": {"type": "string", "description": "Mã lô, ví dụ LX-0482"}}, "required": ["shipment_id"]}}}
+{"type": "function", "function": {"name": "find_vehicles", "description": "Tìm xe đang rảnh (available) ở một hub, lọc theo loại xe và tải trọng tối thiểu.", "parameters": {"type": "object", "properties": {"hub": {"type": "string", "description": "Mã hub, ví dụ HCM2"}, "vehicle_type": {"type": "string", "enum": ["van", "truck", "reefer"], "description": "reefer = xe lạnh"}, "min_capacity_kg": {"type": "integer", "description": "Tải trọng tối thiểu (kg)"}}, "required": ["hub", "vehicle_type", "min_capacity_kg"]}}}
+{"type": "function", "function": {"name": "assign_vehicle", "description": "Gán một xe cho lô hàng.", "parameters": {"type": "object", "properties": {"shipment_id": {"type": "string"}, "vehicle_id": {"type": "string", "description": "Mã xe, ví dụ XL-07"}}, "required": ["shipment_id", "vehicle_id"]}}}
+{"type": "function", "function": {"name": "update_status", "description": "Đổi trạng thái lô hàng.", "parameters": {"type": "object", "properties": {"shipment_id": {"type": "string"}, "status": {"type": "string", "enum": ["in_transit", "late", "delivered", "cancelled"]}}, "required": ["shipment_id", "status"]}}}
+{"type": "function", "function": {"name": "notify_customer", "description": "Gửi tin cho khách hàng của một lô.", "parameters": {"type": "object", "properties": {"shipment_id": {"type": "string"}, "channel": {"type": "string", "enum": ["sms", "email", "zalo"]}, "message": {"type": "string"}}, "required": ["shipment_id", "channel", "message"]}}}
+{"type": "function", "function": {"name": "create_ticket", "description": "Mở ticket sự cố cho một lô hàng.", "parameters": {"type": "object", "properties": {"shipment_id": {"type": "string"}, "priority": {"type": "string", "enum": ["low", "normal", "high"]}, "reason": {"type": "string"}}, "required": ["shipment_id", "priority", "reason"]}}}
+</tools>
+
+For each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:
+<tool_call>
+{"name": <function-name>, "arguments": <args-json-object>}
+</tool_call><|im_end|>
+<|im_start|>user
+Lo lx-0260 bi tre, doi sang xe khac phu hop giup toi.<|im_end|>
+<|im_start|>assistant
+<tool_call>
+{"name": "get_shipment", "arguments": {"shipment_id": "LX-0260"}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+{"id": "LX-0260", "customer_id": "C-002", "origin_hub": "CT1", "dest_city": "Cần Thơ", "status": "in_transit", "cold_chain": 0, "weight_kg": 1800, "promised_date": "2027-03-13", "vehicle_id": "XL-90"}
+</tool_response><|im_end|>
+<|im_start|>assistant
+<tool_call>
+{"name": "find_vehicles", "arguments": {"hub": "CT1", "vehicle_type": "truck", "min_capacity_kg": 1800}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+[{"vehicle_id": "XL-89", "type": "truck", "capacity_kg": 3000}, {"vehicle_id": "XL-87", "type": "truck", "capacity_kg": 5000}]
+</tool_response><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+<tool_call>
+{"name": "assign_vehicle", "arguments": {"shipment_id": "LX-0260", "vehicle_id": "XL-89"}}
+</tool_call><|im_end|>
+[0m
+
+
+[1m== Kiểm tra ==[0m
+  supervised tokens: [1m1194 / 1194 (100.0%)[0m
+  supervised text starts: [1m'<|im_start|>system\nBạn là Trợ lý Vận hàn'[0m
+  supervised text ends with <|im_end|>: [1mTrue[0m
+  tool results supervised?: [1mTrue[0m
+  eval prompt is a prefix of the training text: [1mTrue[0m
+  per mode: [1m{'decision': 37, 'all-assistant': 106, 'everything': 1194}[0m
+  whole-trajectory render: turns whose inference prompt is a prefix: [1m1/4[0m

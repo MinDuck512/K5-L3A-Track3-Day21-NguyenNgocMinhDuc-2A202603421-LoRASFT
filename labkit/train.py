@@ -39,6 +39,7 @@ class Config:
     out: str = "adapters/n21-lora"
     data: str | None = None                # free track: your own dataset (JSONL / hf:…); None = LogiX pool
     mask: str = "last"                     # free track: "last" (one row per assistant turn) | "all-assistant"
+    supervised_logits: bool = True         # Qwen3: project only positions with a supervised next-token target
 
 
 def build_dataset(tok, cfg: Config):
@@ -91,8 +92,9 @@ def build_custom_dataset(tok, cfg: Config):
 
 
 class Collator:
-    def __init__(self, pad_id: int):
+    def __init__(self, pad_id: int, supervised_logits: bool = False):
         self.pad = pad_id
+        self.supervised_logits = supervised_logits
 
     def __call__(self, batch):
         import torch
@@ -105,7 +107,18 @@ class Collator:
             ids[i, :L] = torch.tensor(b["input_ids"])
             lab[i, :L] = torch.tensor(b["labels"])
             att[i, :L] = 1
-        return {"input_ids": ids, "labels": lab, "attention_mask": att}
+        out = {"input_ids": ids, "labels": lab, "attention_mask": att}
+        if self.supervised_logits:
+            # A logit at position i predicts label i+1. Keep the union over the
+            # batch, including masked entries for other rows in that union.
+            # All context still goes through the transformer; only the large
+            # vocabulary projection/CE on ignored positions is omitted.
+            positions = (lab[:, 1:] != IGNORE).any(dim=0).nonzero(as_tuple=True)[0]
+            if not positions.numel():
+                raise ValueError("batch has no supervised next-token target")
+            out["logits_to_keep"] = positions
+            out["shift_labels"] = lab[:, 1:].index_select(1, positions).contiguous()
+        return out
 
 
 def train(cfg: Config) -> dict:
@@ -156,17 +169,26 @@ def train(cfg: Config) -> dict:
         report_to=[], seed=cfg.seed, bf16=dev.precision == "bf16", fp16=dev.precision == "fp16",
         use_cpu=dev.device == "cpu", remove_unused_columns=False, dataloader_pin_memory=False,
     )
-    trainer = Trainer(model=model, args=args, train_dataset=ds, data_collator=Collator(tok.pad_token_id),
+    supervised_logits = cfg.supervised_logits and model.config.model_type == "qwen3"
+    print(f"loss projection: {'supervised positions only' if supervised_logits else 'all positions'}")
+    trainer = Trainer(model=model, args=args, train_dataset=ds,
+                      data_collator=Collator(tok.pad_token_id, supervised_logits=supervised_logits),
                       callbacks=[Log()])
+    if dev.device == "cuda":
+        torch.cuda.reset_peak_memory_stats()
     t0 = time.time()
-    trainer.train()
+    train_output = trainer.train()
     wall = time.time() - t0
 
     out = ROOT / cfg.out
     model.save_pretrained(out)
     tok.save_pretrained(out)
     meta = {"config": asdict(cfg), "device": asdict(dev), "dataset": report, "trainable_params": n_train,
-            "total_params": n_all, "steps": steps, "wall_s": round(wall, 1), "loss_log": log}
+            "total_params": n_all, "steps": steps, "wall_s": round(wall, 1), "loss_log": log,
+            "training_loss": float(train_output.training_loss), "optimizer_steps": trainer.state.global_step,
+            "loss_projection": "supervised_positions" if supervised_logits else "all_positions",
+            "peak_cuda_allocated_mb": round(torch.cuda.max_memory_allocated() / 1e6, 1) if dev.device == "cuda" else None,
+            "peak_cuda_reserved_mb": round(torch.cuda.max_memory_reserved() / 1e6, 1) if dev.device == "cuda" else None}
     (out / "train_meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"saved adapter → {out}  ({wall / 60:.1f} min)")
     return meta

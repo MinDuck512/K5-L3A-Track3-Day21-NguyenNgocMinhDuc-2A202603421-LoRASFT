@@ -1,0 +1,15 @@
+{
+  "read": 1058,
+  "after_verdict_filter": 782,
+  "after_dedupe": 727,
+  "rows": 1040,
+  "tokens": 1118648,
+  "supervised_tokens": 34400,
+  "supervised_share": 0.0308,
+  "token_lengths": {
+    "n": 1040,
+    "p50": 1068,
+    "p95": 1329,
+    "max": 1428
+  }
+}

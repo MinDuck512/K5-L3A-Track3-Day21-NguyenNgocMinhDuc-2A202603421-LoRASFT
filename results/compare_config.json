@@ -1,0 +1,35 @@
+{
+  "track": "logix",
+  "evaluation": "live",
+  "adapter_origin": "student",
+  "adapter": "adapters/n21-lora",
+  "k": 3,
+  "temperature": 0.7,
+  "batch_size": 4,
+  "dev_tasks_per_contract": 60,
+  "base_tool_prompts": [
+    "zero",
+    "few"
+  ],
+  "adapted_tool_prompt": "zero",
+  "regression_contract": "sql",
+  "regression_prompt": "few",
+  "sampling": {
+    "top_p": 0.8,
+    "top_k": 20,
+    "max_new_tokens_per_call": 160
+  },
+  "enable_thinking": false,
+  "source_sha256": {
+    "labkit/generate.py": "b77294258a88948c5d6be55287f1be99596a7e3ca41e9d924e4f5907be120540",
+    "labkit/evaluate.py": "c7fddb250bf8871d203705901705a45d4d4109cec0bc95aeb3578f1883a2ff6a",
+    "labkit/prompts.py": "d654fe08476174649c32752736d21d4f4e0656e5375c99b3747fd81557ece5d1",
+    "logix/tasks.py": "4d310e26517c6c1c95d549baf1d2b6f7454a9d5f3a474c50dfb37350e8db66f4",
+    "logix/world.py": "3b440d4ee629311a18e825e23421dd62033eeeb89d9e5279d86635b8d88bb347"
+  },
+  "environment": "results/environment.json",
+  "recorded_at": "2026-12-07T19:26:39.145745+07:00",
+  "generation_seed_schedule": "1000 * round + batch_offset",
+  "few_shot_seed": 0,
+  "database_seed": 21
+}

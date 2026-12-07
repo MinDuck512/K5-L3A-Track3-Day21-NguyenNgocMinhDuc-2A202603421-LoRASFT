@@ -65,7 +65,8 @@ rows = [before | {"name": "adapted (HF, trước export)"}]
 gpu = 99 if platform.system() == "Darwin" or os.environ.get("N21_GPU_LAYERS") else 0
 for f in files:
     banner(f"serve {f.name}")
-    with export.Server(tools["server"], f, port=a.port, gpu_layers=int(os.environ.get("N21_GPU_LAYERS", gpu))) as srv:
+    with export.Server(tools["server"], f, port=a.port, ctx=int(os.environ.get("N21_CONTEXT", 32768)),
+                       gpu_layers=int(os.environ.get("N21_GPU_LAYERS", gpu))) as srv:
         be = ServerBackend(srv.url, label=f.name)
         r = (custom.evaluate(be, bench, dev, mode="zero", k=a.k, max_new_tokens=a.max_new, label="live") if a.bench
              else evaluate.run(be, dev, a.contract, mode="zero", k=a.k, label="live"))
@@ -85,7 +86,8 @@ ids_ok = all(r["task_ids"] == rows[0]["task_ids"] for r in rows[1:])
 out = {"files": [{"file": r["name"], "size_mb": r.get("size_mb"), "pass_k": r["pass_k"], "pass1": r["pass1"],
                   "format": r["format"]} for r in rows],
        "template_in_gguf": bool(tpl), "same_task_ids": bool(ids_ok), "template_kwargs_sent": not a.no_template_kwargs,
-       "track": "free" if a.bench else "logix", "bench": a.bench}
+       "track": "free" if a.bench else "logix", "bench": a.bench,
+       "k": a.k, "task_ids": ids, "context_size": int(os.environ.get("N21_CONTEXT", 32768))}
 (ROOT / "results" / "export.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
 print("\n" + evaluate.table(rows))
 print(json.dumps(out, indent=1))

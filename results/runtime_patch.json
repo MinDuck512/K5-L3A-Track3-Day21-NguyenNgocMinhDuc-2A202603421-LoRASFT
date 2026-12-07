@@ -1,0 +1,10 @@
+{
+  "transformers": "5.26.0",
+  "file": ".venv/Lib/site-packages/transformers/integrations/hub_kernels.py",
+  "reason": "Honor USE_HUB_KERNELS=NO before importing the optional native extension blocked by Windows.",
+  "original_sha256": "997b11d258161997057ef673a70da2ee6aca7791443f9a136cd5931c9603f173",
+  "patched_sha256": "cf91173c3aae5c5b71f05a8c0481278b1c07f8f2192bdc8ac724bfaea58739b6",
+  "before": "if is_kernels_available():",
+  "after": "if is_kernels_available() and _kernels_enabled():",
+  "security_policy_changed": false
+}

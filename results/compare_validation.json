@@ -1,0 +1,62 @@
+{
+  "valid": true,
+  "k": 3,
+  "temperature": 0.7,
+  "same_dev_ids": true,
+  "few_shot_from_train_only": true,
+  "sql_untrained": true,
+  "adapter_unchanged_since_cp2": true,
+  "metrics_recomputed_from_trials": true,
+  "runs": {
+    "base-tool-zero": {
+      "tasks": 60,
+      "trials": 180,
+      "pass_trials": 19,
+      "tasks_passing_all_k": 4,
+      "pass1": 0.1056,
+      "pass_k": 0.0667,
+      "total_tokens": 311375,
+      "tokens_per_solved": 16388
+    },
+    "base-tool-few": {
+      "tasks": 60,
+      "trials": 180,
+      "pass_trials": 52,
+      "tasks_passing_all_k": 16,
+      "pass1": 0.2889,
+      "pass_k": 0.2667,
+      "total_tokens": 706225,
+      "tokens_per_solved": 13581
+    },
+    "base-sql-few": {
+      "tasks": 60,
+      "trials": 180,
+      "pass_trials": 53,
+      "tasks_passing_all_k": 7,
+      "pass1": 0.2944,
+      "pass_k": 0.1167,
+      "total_tokens": 90719,
+      "tokens_per_solved": 1712
+    },
+    "adapted-tool-zero": {
+      "tasks": 60,
+      "trials": 180,
+      "pass_trials": 173,
+      "tasks_passing_all_k": 57,
+      "pass1": 0.9611,
+      "pass_k": 0.95,
+      "total_tokens": 599870,
+      "tokens_per_solved": 3467
+    },
+    "adapted-sql-few": {
+      "tasks": 60,
+      "trials": 180,
+      "pass_trials": 68,
+      "tasks_passing_all_k": 19,
+      "pass1": 0.3778,
+      "pass_k": 0.3167,
+      "total_tokens": 91680,
+      "tokens_per_solved": 1348
+    }
+  }
+}

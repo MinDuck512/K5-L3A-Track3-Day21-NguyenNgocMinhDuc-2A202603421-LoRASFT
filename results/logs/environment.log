@@ -1,0 +1,31 @@
+{
+  "recorded_at": "2026-12-07T18:48:27.393201+07:00",
+  "timezone": "Asia/Saigon",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.26.0",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "tokenizers": "0.23.3",
+    "safetensors": "0.8.0",
+    "numpy": "2.5.5",
+    "pytest": "9.2.0",
+    "gguf": "0.19.0",
+    "kernels": "0.19.1"
+  },
+  "cuda_runtime": "13.0",
+  "use_hub_kernels": "NO",
+  "compatibility_patch": "results/runtime_patch.json",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "compute_capability": [
+    8,
+    9
+  ],
+  "gpu_memory_bytes": 6438780928,
+  "gpu_free_bytes_before_train": 5326766080,
+  "ram_bytes": 16788811776,
+  "llama_cpp_tag": "b12977",
+  "llama_cpp_commit": "1579b02545274244eb159d204218d8dfab37baf0"
+}

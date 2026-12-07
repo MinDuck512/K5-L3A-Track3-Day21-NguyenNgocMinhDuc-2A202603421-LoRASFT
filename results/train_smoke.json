@@ -1,0 +1,48 @@
+{
+ "config": {
+  "model_id": "Qwen/Qwen3-0.6B",
+  "contracts": [
+   "tool"
+  ],
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "target_modules": "all-linear",
+  "lr": 0.0002,
+  "epochs": 1.0,
+  "effective_batch": 8,
+  "batch_size": 1,
+  "max_length": 1536,
+  "warmup_steps": 10,
+  "seed": 21,
+  "max_rows": 32,
+  "out": "adapters/n21-lora-smoke",
+  "data": null,
+  "mask": "last",
+  "supervised_logits": true
+ },
+ "device": {
+  "device": "cuda",
+  "precision": "bf16",
+  "note": "NVIDIA GeForce RTX 4050 Laptop GPU: Ampere+ → bf16"
+ },
+ "dataset": {
+  "read": 1058,
+  "after_verdict_filter": 782,
+  "after_dedupe": 727,
+  "rows": 32,
+  "tokens": 34252,
+  "supervised_tokens": 977,
+  "supervised_share": 0.0285
+ },
+ "trainable_params": 10092544,
+ "total_params": 606142464,
+ "steps": 4,
+ "wall_s": 30.5,
+ "loss_log": [],
+ "training_loss": 0.7324632406234741,
+ "optimizer_steps": 4,
+ "loss_projection": "supervised_positions",
+ "peak_cuda_allocated_mb": 1614.0,
+ "peak_cuda_reserved_mb": 1757.4
+}

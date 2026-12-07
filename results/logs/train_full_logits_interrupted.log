@@ -1,0 +1,10 @@
+
+[1m== train ('tool',) · r=16 α=32 lr=0.0002 epochs=1.0 → adapters/n21-lora ==[0m
+device: NVIDIA GeForce RTX 4050 Laptop GPU: Ampere+ → bf16
+dataset: {"read": 1058, "after_verdict_filter": 782, "after_dedupe": 727, "rows": 1040, "tokens": 1118648, "supervised_tokens": 34400, "supervised_share": 0.0308}
+D:\VinAI\K5-L3A-Track3-Day21-NguyenNgocMinhDuc-2A202603421-LoRASFT\.venv\Lib\site-packages\transformers\modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+trainable params: 10,092,544 / 606,142,464 (1.67%)
+
+  0%|          | 0/130 [00:00<?, ?it/s]
+  1%|          | 1/130 [00:31<1:07:23, 31.34s/it]

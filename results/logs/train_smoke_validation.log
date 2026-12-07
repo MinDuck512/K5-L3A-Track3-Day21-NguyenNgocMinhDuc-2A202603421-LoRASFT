@@ -1,0 +1,15 @@
+{
+  "adapter": "adapters/n21-lora-smoke",
+  "metadata": "results/train_smoke.json",
+  "valid": true,
+  "rows": 32,
+  "optimizer_steps": 4,
+  "training_loss": 0.7324632406234741,
+  "all_losses_finite": true,
+  "all_tensors_finite": true,
+  "tensors": 392,
+  "trainable_params": 10092544,
+  "nonzero_lora_b_matrices": 196,
+  "no_dev_tasks_in_training": true,
+  "adapter_sha256": "e1ead1a8eec388182160f2de6a10aa738fe54069dece5c92650024977744dca8"
+}

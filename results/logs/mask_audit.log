@@ -1,0 +1,32 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+
+[1m== A-0002 · decision 3/4 · mask mode = decision ==[0m
+user: Lo lx-0260 bi tre, doi sang xe khac phu hop giup toi.
+
+[90m<|im_start|>system
+Bạn là Trợ lý Vận hành của LogiX-VN (công ty hư cấu). Bạn làm việc bằng cách gọi tool.
+
+Quy tắc vận hành LogiX-VN:
+1. Luôn gọi get_shipment trước khi đổi xe hoặc …[3545 ký tự]…  "XL-89", "type": "truck", "capacity_kg": 3000}, {"vehicle_id": "XL-87", "type": "truck", "capacity_kg": 5000}]
+</tool_response><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+[0m[42;30m<tool_call>
+{"name": "assign_vehicle", "arguments": {"shipment_id": "LX-0260", "vehicle_id": "XL-89"}}
+</tool_call><|im_end|>[0m[90m
+[0m
+
+
+[1m== Kiểm tra ==[0m
+  supervised tokens: [1m37 / 1194 (3.1%)[0m
+  supervised text starts: [1m'<tool_call>\n{"name": "assign_vehicle", "'[0m
+  supervised text ends with <|im_end|>: [1mTrue[0m
+  tool results supervised?: [1mFalse[0m
+  eval prompt is a prefix of the training text: [1mTrue[0m
+  per mode: [1m{'decision': 37, 'all-assistant': 106, 'everything': 1194}[0m
+  whole-trajectory render: turns whose inference prompt is a prefix: [1m1/4[0m
+
+đã ghi submission\mask_audit.md · thêm nhận xét của bạn vào cuối file

@@ -1,0 +1,24 @@
+{
+  "torch_wheel": {
+    "url": "https://download-r2.pytorch.org/whl/cu130/torch-2.14.1%2Bcu130-cp314-cp314-win_amd64.whl",
+    "sha256": "e25757e423be3c107a36d7495fa5aeb021b9ab506457cd7c7e068505f0283ae0"
+  },
+  "llama_cpp": {
+    "tag": "b12977",
+    "commit": "1579b02545274244eb159d204218d8dfab37baf0",
+    "assets": [
+      {
+        "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+        "size": 391443627,
+        "digest": "sha256:8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6",
+        "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12977/cudart-llama-bin-win-cuda-12.4-x64.zip"
+      },
+      {
+        "name": "llama-b12977-bin-win-cuda-12.4-x64.zip",
+        "size": 375547503,
+        "digest": "sha256:0a95aeee1a1289fb88b982f40885d9a404a5d924d127c8f8b75e6242a24a9591",
+        "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-win-cuda-12.4-x64.zip"
+      }
+    ]
+  }
+}

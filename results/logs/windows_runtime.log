@@ -1,0 +1,1 @@
+Windows runtime: Hub-kernel import honors USE_HUB_KERNELS=NO; standard PyTorch remains enabled.
